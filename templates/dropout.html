@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-heading-row"><div><div class="eyebrow">STUDENT WELLBEING</div><h1>Dropout risk screening</h1><p>Surface indicators that may warrant a supportive conversation or intervention.</p></div><span class="panel-tag">RANDOM FOREST CLASSIFIER</span></section>
+<div class="caution-strip"><span>ⓘ</span><span><strong>Screening, not a verdict.</strong> Risk estimates are synthetic-data demonstrations. Use professional judgement and speak with students before taking any action.</span></div>
+<section class="prediction-layout">
+  <article class="panel prediction-form-panel"><div class="panel-heading"><div><h2>Student indicators</h2><p>Include academic, engagement, and support context.</p></div><span class="step-badge">01</span></div><form id="dropoutForm"><div class="form-grid compact-grid">{% include "student_fields.html" %}</div><div class="form-error" id="dropoutFormError"></div><button class="button button-primary full-button" type="submit">Screen dropout risk <span>→</span></button></form></article>
+  <article class="panel result-panel" id="dropoutResult"><div class="result-placeholder"><span class="result-illustration purple">◎</span><h2>Make space for the full picture</h2><p>Review the complete student context with a qualified advisor. This estimate only highlights patterns in the supplied indicators.</p><div class="placeholder-note">Student-centred · Human-led support</div></div></article>
+</section>
+{% endblock %}

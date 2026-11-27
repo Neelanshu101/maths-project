@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>{{ page_title }} · EduPredict AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body data-page="{{ active_page }}">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="{{ url_for('dashboard') }}">
+        <img class="brand-mark" src="{{ url_for('static', filename='images/brand-mark.svg') }}" alt="">
+        <span class="brand-copy"><strong>EduPredict<span> AI</span></strong><small>STUDENT INTELLIGENCE</small></span>
+      </a>
+      <div class="nav-caption">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link {{ 'active' if active_page == 'dashboard' else '' }}" href="{{ url_for('dashboard') }}"><span class="nav-icon">⌂</span>Overview</a>
+        <a class="nav-link {{ 'active' if active_page == 'students' else '' }}" href="{{ url_for('students_page') }}"><span class="nav-icon">♙</span>Students</a>
+        <a class="nav-link {{ 'active' if active_page == 'performance' else '' }}" href="{{ url_for('performance_page') }}"><span class="nav-icon">↗</span>Performance</a>
+        <a class="nav-link {{ 'active' if active_page == 'dropout' else '' }}" href="{{ url_for('dropout_page') }}"><span class="nav-icon">◎</span>Dropout risk</a>
+        <a class="nav-link {{ 'active' if active_page == 'analytics' else '' }}" href="{{ url_for('analytics_page') }}"><span class="nav-icon">▥</span>Analytics & reports</a>
+      </nav>
+      <div class="nav-caption secondary-caption">INFORMATION</div>
+      <nav class="main-nav">
+        <a class="nav-link {{ 'active' if active_page == 'about' else '' }}" href="{{ url_for('about_page') }}"><span class="nav-icon">ⓘ</span>About project</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note"><span class="note-spark">✦</span><strong>Insights with care</strong><p>Predictions support conversations. They never replace them.</p></div>
+        <div class="profile-row"><span class="avatar">AD</span><span class="profile-name"><strong>Administrator</strong><small>College workspace</small></span><form action="{{ url_for('logout') }}" method="post"><button class="logout-button" aria-label="Sign out" title="Sign out">↗</button></form></div>
+      </div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle" aria-label="Toggle navigation">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><b>/</b><strong>{{ page_title }}</strong></div>
+        <div class="topbar-right"><span class="live-dot"></span><span>Academic year {{ academic_year }}</span><span class="top-avatar">AD</span></div>
+      </header>
+      <div class="page-content">{% block content %}{% endblock %}</div>
+      <footer class="footer"><span>EduPredict AI</span><span>Student success, supported by insight.</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

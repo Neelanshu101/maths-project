@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="welcome-row">
+  <div><div class="eyebrow">{{ current_date|upper }} <span class="eyebrow-line"></span> LIVE OVERVIEW</div><h1>Good morning, Administrator <span class="wave">✦</span></h1><p>Here’s what’s happening across your student community.</p></div>
+  <a class="button button-light" href="{{ url_for('students_page') }}"><span class="button-plus">＋</span> Manage students</a>
+</section>
+<section class="metric-grid" id="dashboardMetrics" aria-label="Student summary metrics">
+  <article class="metric-card"><div class="metric-top"><span>Total students</span><span class="metric-icon icon-blue">♙</span></div><strong class="metric-value" data-metric="total_students">—</strong><div class="metric-foot"><span class="metric-sub">In your workspace</span><span class="metric-pill neutral">Enrolled</span></div></article>
+  <article class="metric-card"><div class="metric-top"><span>Students at risk</span><span class="metric-icon icon-amber">⌁</span></div><strong class="metric-value" data-metric="at_risk">—</strong><div class="metric-foot"><span class="metric-sub">Medium or high screening</span><span class="metric-pill warning">Needs attention</span></div></article>
+  <article class="metric-card"><div class="metric-top"><span>Average risk estimate</span><span class="metric-icon icon-purple">◎</span></div><strong class="metric-value"><span data-metric="dropout_rate">—</span><small>%</small></strong><div class="metric-foot"><span class="metric-sub">Model-estimated probability</span><span class="metric-pill neutral">Demo model</span></div></article>
+  <article class="metric-card"><div class="metric-top"><span>Predicted average marks</span><span class="metric-icon icon-green">↗</span></div><strong class="metric-value"><span data-metric="average_performance">—</span><small>/ 100</small></strong><div class="metric-foot"><span class="metric-sub">Expected performance</span><span class="metric-pill positive">Academic outlook</span></div></article>
+</section>
+<section class="dashboard-grid">
+  <article class="panel chart-panel"><div class="panel-heading"><div><h2>Performance distribution</h2><p>Students grouped by predicted marks</p></div><span class="panel-tag">LIVE DATA</span></div><div class="chart-wrap chart-medium"><canvas id="performanceChart" aria-label="Student performance distribution chart"></canvas></div><div class="chart-legend" id="performanceLegend"></div></article>
+  <article class="panel chart-panel"><div class="panel-heading"><div><h2>Dropout risk analysis</h2><p>Current screening distribution</p></div><span class="panel-tag">LIVE DATA</span></div><div class="chart-wrap chart-medium"><canvas id="riskChart" aria-label="Dropout risk analysis chart"></canvas></div><div class="risk-summary" id="riskSummary"></div></article>
+</section>
+<section class="dashboard-grid lower-grid">
+  <article class="panel"><div class="panel-heading"><div><h2>High-risk students</h2><p>Prioritise a supportive check-in</p></div><a class="text-link" href="{{ url_for('dropout_page') }}">View screening →</a></div><div id="highRiskList" class="high-risk-list"></div></article>
+  <article class="panel"><div class="panel-heading"><div><h2>Recent student activity</h2><p>Recently added to this workspace</p></div><a class="text-link" href="{{ url_for('students_page') }}">All students →</a></div><div id="recentActivity" class="activity-list"></div></article>
+</section>
+<div class="demo-banner"><span class="banner-star">✦</span><span><strong>Use insights as a starting point.</strong> These estimates come from synthetic demonstration data and should never determine student outcomes.</span><a href="{{ url_for('about_page') }}">Model limitations</a></div>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-heading-row"><div><div class="eyebrow">INSTITUTIONAL INSIGHTS</div><h1>Analytics & reports</h1><p>Explore current student attendance, predicted outcomes, and screening estimates.</p></div><a class="button button-primary" href="{{ url_for('export_students') }}">↓ Download student CSV</a></section>
+<section class="analytics-grid">
+  <article class="panel chart-panel"><div class="panel-heading"><div><h2>Academic performance</h2><p>Predicted marks by student</p></div><span class="panel-tag">MODEL OUTPUT</span></div><div class="chart-wrap chart-tall"><canvas id="analyticsPerformance"></canvas></div></article>
+  <article class="panel chart-panel"><div class="panel-heading"><div><h2>Attendance analysis</h2><p>Current recorded attendance</p></div><span class="panel-tag">DATABASE</span></div><div class="chart-wrap chart-tall"><canvas id="attendanceChart"></canvas></div></article>
+  <article class="panel chart-panel analytics-wide"><div class="panel-heading"><div><h2>Dropout risk distribution</h2><p>Model screening level across active student records</p></div><span class="panel-tag">MODEL OUTPUT</span></div><div class="chart-wrap chart-short"><canvas id="analyticsRisk"></canvas></div></article>
+</section>
+<section class="panel table-panel analytics-table-panel"><div class="panel-heading report-heading"><div><h2>Student report</h2><p>Predicted values calculated from current SQLite records.</p></div><a class="text-link" href="{{ url_for('export_students') }}">Export CSV →</a></div><div class="table-scroll"><table class="data-table"><thead><tr><th>STUDENT</th><th>ATTENDANCE</th><th>PREDICTED MARKS</th><th>RISK LEVEL</th><th>RISK ESTIMATE</th></tr></thead><tbody id="analyticsTableBody"></tbody></table></div></section>
+<div class="demo-banner"><span class="banner-star">✦</span><span><strong>Model estimates are illustrative.</strong> They are trained on generated synthetic records, not real institutional outcomes.</span><a href="{{ url_for('about_page') }}">Read limitations</a></div>
+{% endblock %}

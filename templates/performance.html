@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-heading-row"><div><div class="eyebrow">ACADEMIC OUTLOOK</div><h1>Performance prediction</h1><p>Estimate expected academic performance from current learning indicators.</p></div><span class="panel-tag">RANDOM FOREST REGRESSOR</span></section>
+<section class="prediction-layout">
+  <article class="panel prediction-form-panel"><div class="panel-heading"><div><h2>Student indicators</h2><p>Enter the student's academic and engagement details.</p></div><span class="step-badge">01</span></div><form id="performanceForm"><div class="form-grid compact-grid">{% include "student_fields.html" %}</div><div class="form-error" id="performanceFormError"></div><button class="button button-primary full-button" type="submit">Estimate performance <span>→</span></button></form></article>
+  <article class="panel result-panel" id="performanceResult"><div class="result-placeholder"><span class="result-illustration">↗</span><h2>Your assessment will appear here</h2><p>Complete the indicators and run an estimate to view a model-based performance outlook.</p><div class="placeholder-note">Support tool · Not a final academic decision</div></div></article>
+</section>
+{% endblock %}

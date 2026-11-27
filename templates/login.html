@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · EduPredict AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="login-page">
+  <div class="login-decoration decoration-one"></div><div class="login-decoration decoration-two"></div>
+  <div class="login-layout">
+    <section class="login-story">
+      <a class="brand login-brand" href="{{ url_for('login') }}"><img class="brand-mark" src="{{ url_for('static', filename='images/brand-mark.svg') }}" alt=""><span class="brand-copy"><strong>EduPredict<span> AI</span></strong><small>STUDENT INTELLIGENCE</small></span></a>
+      <div class="story-content">
+        <div class="eyebrow"><span class="live-dot"></span> A clearer view of student success</div>
+        <h1>Turn student data<br>into <span>student support.</span></h1>
+        <p>A thoughtful analytics workspace to spot progress, understand risk, and help every learner move forward.</p>
+        <div class="story-stats"><div><strong>360°</strong><span>student insights</span></div><i></i><div><strong>AI-assisted</strong><span>not decision-making</span></div></div>
+      </div>
+      <div class="login-footnote">Designed for educators. Built around student potential.</div>
+    </section>
+    <section class="login-form-wrap">
+      <form class="login-card" id="loginForm">
+        <div class="login-card-heading"><span class="login-icon">✦</span><div><h2>Welcome back</h2><p>Sign in to your college workspace.</p></div></div>
+        <label class="field-label" for="email">Email address</label>
+        <input class="text-input" id="email" name="email" type="email" autocomplete="username" placeholder="you@college.edu" required>
+        <label class="field-label password-label" for="password">Password</label>
+        <input class="text-input" id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+        <div id="loginError" class="form-error" role="alert"></div>
+        <button class="button button-primary login-submit" type="submit">Sign in <span>→</span></button>
+        <div class="demo-credentials"><div><span class="demo-icon">◈</span><span><strong>Demo access</strong><small>Try the project with these credentials</small></span></div><code>admin@edupredict.edu<br>demo1234</code></div>
+        <p class="login-disclaimer">Demo models use synthetic data. Predictions are illustrative only.</p>
+      </form>
+    </section>
+  </div>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
